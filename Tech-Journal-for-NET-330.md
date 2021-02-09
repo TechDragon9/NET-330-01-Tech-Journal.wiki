@@ -1,0 +1,8 @@
+### Lab 2-1 Notes
+Date: 2/8/21
+* In the CLI (command line) of routers and switches, the enable command lifts the user into a higher mode letting them enter higher modes to configure the device (enable is kind of like raising into the super user of a computer).
+* configure terminal command enters the user into a configure mode, letting them more specifically configure the router (if the device is capable of routing), and port connections.
+* To configure a vlan in command line, you must use the vlan database command to enter the vlan configuration mode (done from enabled mode). Then use the vlan x name y command, where x is the vlan number and y is the vlan name.
+* Configuring ports on a switch or router is easy. Once in config mode, use the command interface FastEthernet 0/x (where x is port number) or the interface range FastEthernet 0/x-y (x and y represent a range of port numbers) to enter config-if mode. Here, use the switchports access vlan x (x is the vlan number) to configure that port or set of ports to that vlan.
+* Setting a port from access to trunk in CLI is also easy. Once in the config-if mode for ports, use the command switchport trunk encapsulation dot1q followed by the command switchport mode trunk. This should configure the port(s) as a trunk port.
+* To configure a vlan IP on a router, use the following commands from the config mode; interface vlan x (where x is the vlan number), ip address y z (where y is the ip address of the router and z is the subnet mask)
