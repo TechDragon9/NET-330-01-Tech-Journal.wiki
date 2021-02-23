@@ -13,3 +13,4 @@ Date: 2/15/21
 * The screen used to enable DHCP is the same one used to add a "pool", which is a fancy word for network groups.
 * Note that there is no command lines in a server, so there is no code used to set up DHCP.
 * DHCP requests can't cross routers (routers block broadcasts). Use command ip helper-address x, where x is the IP address of the DHCP server, to fix this issue. Keep in mind this has to be done from the vlan interface.
+* Note: there is an additional command from lab 3-2 that I should mention. For VLAN 1, use the command no shutdown in the vlan interface (config-if).
