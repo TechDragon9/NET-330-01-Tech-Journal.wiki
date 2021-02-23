@@ -14,3 +14,8 @@ Date: 2/15/21
 * Note that there is no command lines in a server, so there is no code used to set up DHCP.
 * DHCP requests can't cross routers (routers block broadcasts). Use command ip helper-address x, where x is the IP address of the DHCP server, to fix this issue. Keep in mind this has to be done from the vlan interface.
 * Note: there is an additional command from lab 3-2 that I should mention. For VLAN 1, use the command no shutdown in the vlan interface (config-if).
+
+### Lab 4-1
+Date 2/22/21
+* There are not a lot of new notes for this lab, so this will seem empty. However, there were some commands I need to learn/use for this lab.
+* To allow/enable routing on a multi-layer switch, use the ip routing command, or alternatively just set it up using static routing. At least that was how I eventually go it to work.
