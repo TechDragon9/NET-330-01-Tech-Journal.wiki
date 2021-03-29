@@ -29,3 +29,17 @@ Date 3/8/21
 * PAT requires a pool of public addresses to be used. Command to do so is ip nat pool name x.x.x.x y.y.y.y netmask z.z.z.z (x is the starting ip address, y is the last ip address in the pool [but can also be the same as x], z is the subnet mask). Name can be replaced with whatever name is preferred for the pool.
 * Internal ip's must be defined for access to the public ip pool. Command is: access-list 1 permit x.x.x.x y.y.y.y (x is the internal ip network and y is the subnet mask).
 * To set the PAT, use command ip nat inside source list 1 pool name overload. This should set the PAT to automatically work. Check by testing a ping against an outside network device (like a server) and run the command show ip nat translations. Note: show ip nat translations is done at the enabled level of the command line, not the configure terminal level.
+
+### Lab 7-1 Notes
+Date 3/29/21
+* To configure OSPF on a router, use the router ospf instance_number command in config mode. instance_number can be 1. (example: router ospf 1)
+* Then, for every network connected to that router, use network x.x.x.x y.y.y.y area z. x is the ip address of the network, y is the wildcard mask of the network, and z is the area number (zero is fine).
+* A wildcard net mask is the reverse of a normal mask, so 255.255.255.0 becomes 0.0.0.255.
+* This must be done on all routers for them to see each others network connections
+
+### Lab 8-2 Notes
+Date 3/29/21
+* To configure BGP on a router, use router bgp as_number command in config mode. as_number is the as value used for a router. (example: router bgp 1010)
+* In the bgp configuration, use the command neighbor x.x.x.x remote as y. x is the IP of the neighboring router and y is that router's as_number.
+* Then, for every network under the current router's as_number, run the command network x.x.x.x mask y.y.y.y. X is the IP of the network and y is the net mask of the network.
+* If you need to send an ospf across a bgp, use the command redistribute ospf x from the bgp config mode. x is the ospf instance number.
